@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HealthMemory Agent</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  </head>
+  <body>
+    <section id="authView" class="auth-view" hidden>
+      <div class="auth-card">
+        <div class="auth-brand">
+          <div class="brand-mark">H</div>
+          <div>
+            <h1>HealthMemory</h1>
+            <p>你的私人健康记忆助手</p>
+          </div>
+        </div>
+        <div class="auth-heading">
+          <h2 id="authTitle">欢迎回来</h2>
+          <p id="authSubtitle">登录后继续你的健康对话</p>
+        </div>
+        <form id="authForm" class="auth-form">
+          <label>
+            <span>用户名</span>
+            <input id="usernameInput" name="username" autocomplete="username" minlength="2" maxlength="20" required />
+          </label>
+          <label>
+            <span>密码</span>
+            <input id="passwordInput" name="password" type="password" autocomplete="current-password" minlength="4" maxlength="128" required />
+          </label>
+          <p id="authError" class="auth-error" role="alert"></p>
+          <button id="authSubmit" type="submit">登录</button>
+        </form>
+        <button id="authModeToggle" class="auth-mode-toggle" type="button">还没有账号？立即注册</button>
+        <p class="auth-note">注册后也可以在飞书中使用 <code>/login 用户名 密码</code> 登录。</p>
+      </div>
+    </section>
+
+    <div id="appShell" class="app-shell" hidden>
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">H</div>
+          <div>
+            <h1>HealthMemory</h1>
+            <p>智能体对话记录</p>
+          </div>
+        </div>
+        <button id="newSessionBtn" class="new-chat">新对话</button>
+        <div id="sessionList" class="session-list"></div>
+        <div class="account-menu">
+          <button id="accountBtn" class="account-button" type="button" aria-expanded="false">
+            <span id="accountAvatar" class="account-avatar">U</span>
+            <span class="account-copy"><strong id="accountName">用户</strong><small>当前账号</small></span>
+            <span>⋯</span>
+          </button>
+          <div id="accountPopover" class="account-popover" hidden>
+            <button id="switchAccountBtn" type="button">切换账号</button>
+            <button id="logoutBtn" type="button">退出登录</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <h2 id="sessionTitle">新的对话</h2>
+            <p>执行过程、工具调用和最终结果会按顺序展示</p>
+          </div>
+          <span id="runStatus" class="status">就绪</span>
+        </header>
+
+        <section id="messages" class="messages">
+          <div class="empty">
+            <h3>开始一次健康记录或分析</h3>
+            <p>例如：今天早上体重 65.2kg，血压 138/88；或帮我分析最近三个月健康趋势。</p>
+          </div>
+        </section>
+
+        <form id="composer" class="composer">
+          <div id="dropZone" class="drop-zone">
+            <textarea id="messageInput" rows="2" placeholder="输入你的问题，Enter 发送，Shift+Enter 换行&#10;也可以拖拽文件/图片到此处"></textarea>
+            <div id="attachmentsPreview" class="attachments-preview" hidden></div>
+          </div>
+          <button type="button" id="attachBtn" class="attach-btn" title="添加文件（图片/PDF）">📎</button>
+          <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.bmp,.pdf" multiple hidden />
+          <button id="sendBtn" type="submit">发送</button>
+        </form>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

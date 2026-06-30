@@ -1,0 +1,11 @@
+openai
+pymysql
+requests
+tavily-python
+fastapi
+uvicorn
+python-multipart
+lark-oapi
+argon2-cffi
+pymupdf
+easyocr
